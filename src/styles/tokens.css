@@ -1,0 +1,198 @@
+/* Colours, type and sizes: a code editor's workbench, grey around a white editor, in light and
+   dark, with cocoa brown for the title bar, the main button and the levels. */
+
+:root {
+  color-scheme: light dark;
+  --font:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --mono:
+    ui-monospace, "Cascadia Mono", "Cascadia Code", "SF Mono", Menlo, Consolas, "Liberation Mono",
+    "PingFang SC", "Microsoft YaHei", monospace;
+  /* Type and sizes with a mouse on a wide screen: small and close, as in an editor. Phones and
+     touch screens get larger ones, below. */
+  --ui-size: 12px;
+  --ui-small: 12px;
+  /* A heading inside the panel, such as the verdict. */
+  --heading-size: 13px;
+  --code-size: 12px;
+  --code-line: 18px;
+  --control-h: 26px;
+  /* The title bar: its height, the name and the icon, and the tabs of the two modes. */
+  --title-h: 34px;
+  --brand-size: 15px;
+  --mark-size: 20px;
+  --mode-h: 28px;
+  --mode-size: 13px;
+  --toolbar-h: 36px;
+  /* The height of a row of tabs: the editors', the panel's head. */
+  --tabs-h: 28px;
+  /* A row in a list: a file in the tree, the status bar, a fold in a diff. */
+  --row-h: 22px;
+  /* A line of the details in the panel: a transform and its bar, a score. */
+  --list-line: 18px;
+  /* The room at both ends of the bars across the page. */
+  --pad-x: 14px;
+  --radius: 4px;
+  --radius-sm: 2px;
+
+  /* The chrome round the editors, and the editors themselves. */
+  --bg: #f8f8f8;
+  --surface: #ffffff;
+  --surface-2: #f8f8f8;
+  --surface-3: #ebebeb;
+  --line: #e5e5e5;
+  --line-strong: #cecece;
+  --text: #3b3b3b;
+  --text-2: #616161;
+  --text-3: #6e6e6e;
+  --accent: #005fb8;
+  --button: #e5e5e5;
+  --button-hover: #cccccc;
+  --hover: rgba(184, 184, 184, 0.31);
+  --select: #e4e6f1;
+  --focus: #005fb8;
+  --gutter: #6e7681;
+  --pass: #388a34;
+  --fail: #c72e0f;
+  --warn: #895503;
+  --add-line: rgba(155, 185, 85, 0.2);
+  --add-word: rgba(156, 204, 44, 0.45);
+  --add-num: rgba(155, 185, 85, 0.3);
+  --del-line: rgba(255, 0, 0, 0.1);
+  --del-word: rgba(255, 0, 0, 0.25);
+  --del-num: rgba(255, 0, 0, 0.16);
+  --none: #f3f3f3;
+  --fold: #eef2f8;
+  --fold-text: #616161;
+  --st-modified: #895503;
+  --st-renamed: #007100;
+  --st-added: #587c0c;
+  --st-error: #ad0707;
+  --tk-kw: #0000ff;
+  --tk-st: #a31515;
+  --tk-co: #008000;
+  --tk-nu: #098658;
+  --tk-li: #0000ff;
+  --tk-fn: #795e26;
+  --tk-re: #811f3f;
+
+  /* The levels, from a light tan to a dark brown: the further down, the darker. */
+  --lv-1: #ecd3a6;
+  --on-lv-1: #4a2e12;
+  --lv-2: #cf9a5b;
+  --on-lv-2: #2e1b08;
+  --lv-3: #93592a;
+  --on-lv-3: #ffffff;
+  --lv-4: #4d2c13;
+  --on-lv-4: #ffffff;
+  /* How the check went: a tinted block with text in the same hue. */
+  --pass-bg: #e6f4e7;
+  --pass-ink: #1e6b33;
+  --fail-bg: #fdeceb;
+  --fail-ink: #b3261e;
+  --skip-bg: #ededed;
+  --skip-ink: #555555;
+
+  /* The brand colour: the title bar, the main button, the bars of the details and the score chart. */
+  --bar: #3a2416;
+  --bar-text: #f6e8d6;
+  /* Added and removed lines, as they read on the bar. */
+  --bar-added: #a8dca2;
+  --bar-removed: #f4a99c;
+  --bar-muted: #c9b097;
+  --bar-hover: rgba(255, 255, 255, 0.1);
+  --brand: #a45f22;
+  --brand-hover: #8e511c;
+  --on-brand: #ffffff;
+  --meter: #a45f22;
+}
+
+/* Phones and touch screens: larger type and bars, for small screens and for fingers. */
+@media (max-width: 899px), (pointer: coarse) {
+  :root {
+    --ui-size: 14px;
+    --ui-small: 13px;
+    --heading-size: 15px;
+    --code-size: 14px;
+    --code-line: 22px;
+    --control-h: 32px;
+    --title-h: 46px;
+    --brand-size: 18px;
+    --mark-size: 26px;
+    --mode-h: 36px;
+    --mode-size: 15px;
+    --toolbar-h: 48px;
+    --tabs-h: 34px;
+    --row-h: 28px;
+    --list-line: 22px;
+    --pad-x: 20px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #181818;
+    --surface: #1f1f1f;
+    --surface-2: #181818;
+    --surface-3: #2a2d2e;
+    --line: #2b2b2b;
+    --line-strong: #3c3c3c;
+    --text: #cccccc;
+    --text-2: #9d9d9d;
+    --text-3: #858e99;
+    --accent: #4daafc;
+    --button: #313131;
+    --button-hover: #3c3c3c;
+    --hover: rgba(90, 93, 94, 0.31);
+    --select: #37373d;
+    --focus: #0078d4;
+    --gutter: #6e7681;
+    --pass: #89d185;
+    --fail: #f48771;
+    --warn: #cca700;
+    --add-line: rgba(155, 185, 85, 0.15);
+    --add-word: rgba(156, 204, 44, 0.3);
+    --add-num: rgba(155, 185, 85, 0.22);
+    --del-line: rgba(255, 0, 0, 0.13);
+    --del-word: rgba(255, 0, 0, 0.3);
+    --del-num: rgba(255, 0, 0, 0.2);
+    --none: #1a1a1a;
+    --fold: #22272e;
+    --fold-text: #9d9d9d;
+    --st-modified: #e2c08d;
+    --st-renamed: #73c991;
+    --st-added: #81b88b;
+    --st-error: #f88070;
+    --tk-kw: #569cd6;
+    --tk-st: #ce9178;
+    --tk-co: #6a9955;
+    --tk-nu: #b5cea8;
+    --tk-li: #569cd6;
+    --tk-fn: #dcdcaa;
+    --tk-re: #d16969;
+
+    --lv-1: #d9bd8c;
+    --on-lv-1: #2e1b08;
+    --lv-2: #b98446;
+    --on-lv-2: #1f1205;
+    --lv-3: #8a5427;
+    --on-lv-3: #ffffff;
+    --lv-4: #5a3519;
+    --on-lv-4: #ffffff;
+    --pass-bg: #1c3323;
+    --pass-ink: #8fd694;
+    --fail-bg: #3e201d;
+    --fail-ink: #f4a08f;
+    --skip-bg: #2a2d2e;
+    --skip-ink: #b0b0b0;
+
+    --bar: #382313;
+    --bar-text: #f0dfc9;
+    --bar-muted: #b59c82;
+    --brand: #a45f22;
+    --brand-hover: #8e511c;
+    --meter: #c8894a;
+  }
+}

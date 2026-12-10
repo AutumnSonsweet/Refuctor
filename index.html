@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>屎山重构器</title>
+    <meta
+      name="description"
+      content="把正常的代码重构成没法维护的屎山，行为一点不变。粘贴就能用，代码只在你的浏览器里运行，附 fuck-u-code 评分。"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#3a2416" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#382313" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://autumnsonsweet.github.io/Refuctor/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://autumnsonsweet.github.io/Refuctor/" />
+    <link rel="alternate" hreflang="en" href="https://autumnsonsweet.github.io/Refuctor/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://autumnsonsweet.github.io/Refuctor/" />
+    <!--rf:head-->
+  </head>
+  <body>
+    <div class="workbench">
+      <header class="titlebar">
+        <h1 class="brand"><!--rf:mark-->屎山重构器</h1>
+        <div class="modes" role="tablist" aria-label="用法">
+          <button type="button" role="tab" id="tab-snippet" aria-controls="panel-snippet" aria-selected="true">文件</button>
+          <button type="button" role="tab" id="tab-project" aria-controls="panel-project" aria-selected="false" tabindex="-1">项目</button>
+        </div>
+        <nav class="title-links" aria-label="链接">
+          <a class="lang-switch" href="en/" hreflang="en" lang="en">English</a>
+          <a href="https://github.com/AutumnSonsweet/Refuctor">源代码</a>
+        </nav>
+      </header>
+
+      <main class="modes-host">
+        <div class="mode" id="panel-snippet" role="tabpanel" aria-labelledby="tab-snippet">
+          <div class="toolbar">
+            <label class="tool">
+              <span class="tool-label">示例</span>
+              <select class="example" id="example">
+                <option value="">自己的代码</option>
+              </select>
+            </label>
+            <label class="tool">
+              <span class="tool-label">语言</span>
+              <select class="language-menu" id="language">
+                <option value="auto">自动检测</option>
+              </select>
+            </label>
+            <div class="tool">
+              <span class="tool-label" id="levels-label">屎化程度</span>
+              <div class="segmented levels" id="levels" role="radiogroup" aria-labelledby="levels-label"></div>
+            </div>
+            <div class="toolbar-end">
+              <span class="toolbar-status" id="status" role="status" aria-live="polite"></span>
+              <button type="button" class="quiet" id="again" disabled>换一种屎法</button>
+              <button type="button" class="quiet" id="copy" disabled>复制结果</button>
+              <kbd class="go-keys" id="go-keys" aria-hidden="true">Ctrl+Enter</kbd>
+              <button type="button" class="go" id="go" aria-keyshortcuts="Control+Enter">重构</button>
+            </div>
+          </div>
+          <p class="hint" id="hint" role="status" aria-live="polite"></p>
+          <p class="visually-hidden" id="announce" role="status" aria-live="polite"></p>
+
+          <div class="editors">
+            <section class="group" aria-labelledby="source-label">
+              <div class="tabs">
+                <label class="tab" id="source-label" for="source">原代码</label>
+              </div>
+              <div class="group-body">
+                <div class="code-box editor">
+                  <pre class="gutter" id="source-gutter" aria-hidden="true">1</pre>
+                  <div class="field">
+                    <pre class="paint" id="source-paint" aria-hidden="true"><code></code></pre>
+                    <textarea
+                      id="source"
+                      wrap="off"
+                      spellcheck="false"
+                      autocapitalize="off"
+                      autocomplete="off"
+                      autocorrect="off"
+                      placeholder="把 JavaScript、TypeScript、Python、Go 代码贴在这里，或者把文件拖进来&#10;按 Ctrl+Enter 重构"
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <div class="sash sash-x" id="sash-editors"></div>
+            <section class="group" id="result-pane" aria-label="结果" data-state="working">
+              <div class="tabs" role="tablist" aria-label="结果">
+                <button type="button" role="tab" class="tab" id="tab-result" aria-controls="viewer" aria-selected="true">重构后</button>
+                <button type="button" role="tab" class="tab" id="tab-diff" aria-controls="diff" aria-selected="false" tabindex="-1">差异</button>
+              </div>
+              <div class="group-body">
+                <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: the box scrolls, and keyboards must reach it. -->
+                <section class="code-box viewer" id="viewer" role="tabpanel" aria-labelledby="tab-result" tabindex="0">
+                  <pre class="gutter" id="result-gutter" aria-hidden="true"></pre>
+                  <pre class="code"><code id="result"></code></pre>
+                </section>
+                <section class="diff-host" id="diff" role="tabpanel" aria-labelledby="tab-diff" hidden></section>
+                <p class="placeholder" id="placeholder" aria-hidden="true">重构中……</p>
+              </div>
+            </section>
+          </div>
+
+          <div class="sash sash-y"></div>
+          <section class="panel" aria-label="明细">
+            <button type="button" class="panel-toggle" aria-expanded="true" aria-label="收起明细" title="收起明细"></button>
+            <div class="panel-body">
+              <section class="panel-col" aria-labelledby="check-title">
+                <h2 class="col-title" id="check-title">对比测试</h2>
+                <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: the column scrolls, and keyboards must reach it. -->
+                <div class="col-body" tabindex="0">
+                  <div class="verdict-box" id="verdict-box" data-state="idle">
+                    <p class="verdict-title" id="verdict-title"></p>
+                    <div class="verdict" id="verdict"></div>
+                  </div>
+                </div>
+              </section>
+              <section class="panel-col" aria-labelledby="moves-title">
+                <h2 class="col-title" id="moves-title">重构明细</h2>
+                <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: the column scrolls, and keyboards must reach it. -->
+                <div class="col-body" tabindex="0">
+                  <p class="col-note" id="level-note"></p>
+                  <div class="moves-host" id="moves"></div>
+                  <p class="col-note" id="moves-idle"></p>
+                </div>
+              </section>
+              <section class="panel-col" aria-labelledby="metrics-title">
+                <h2 class="col-title" id="metrics-title">评分明细</h2>
+                <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: the column scrolls, and keyboards must reach it. -->
+                <div class="col-body" tabindex="0">
+                  <p class="col-note" id="quip"></p>
+                  <div class="metrics-host" id="metrics"></div>
+                  <p class="col-note" id="metrics-same"></p>
+                  <p class="col-note credit">评分来自 <a href="https://github.com/Done-0/fuck-u-code">fuck-u-code</a> 2.2.2，满分 100，越低越屎。</p>
+                </div>
+              </section>
+            </div>
+          </section>
+          <footer class="statusbar">
+            <span class="status-item verdict-mark" id="verdict-short" data-state="idle"></span>
+            <span class="status-item"><span class="status-label">评分</span> <span class="status-value" id="score"></span></span>
+            <span class="status-item"><span class="status-label">屎山等级</span> <span class="status-value" id="grade"></span></span>
+            <span class="status-item status-value" id="lines"></span>
+          </footer>
+        </div>
+
+        <div class="mode project" id="panel-project" role="tabpanel" aria-labelledby="tab-project" hidden></div>
+      </main>
+    </div>
+    <script type="module" src="/src/ui/main-zh.ts"></script>
+  </body>
+</html>

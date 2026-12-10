@@ -1,0 +1,341 @@
+/* The project mode: the files in a sidebar on the left, as an editor's explorer lists them, and
+   the diff of the one picked on the right. The toolbar, summary and panel are the page's. */
+
+.project-main {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-columns: var(--files-w, minmax(200px, min(22%, 300px))) 0 minmax(0, 1fr);
+  min-height: 0;
+  background: var(--surface);
+}
+
+.project-wait {
+  display: grid;
+}
+
+.project[data-state="refreshing"] .project-main > :not(.placeholder) {
+  opacity: 0.45;
+  transition: opacity 0.2s 0.15s;
+}
+
+/* The sidebar */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.sidebar-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: var(--tabs-h);
+  padding: 0 12px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.project-name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--ui-size);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-list {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 4px 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  font-size: var(--ui-size);
+}
+
+.file-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Folders have an arrow in front; files leave its room empty, so names line up. */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: var(--row-h);
+  padding: 0 14px 0 calc(32px + var(--depth, 0) * 14px);
+  border: 0;
+  background: none;
+  font-size: inherit;
+  line-height: var(--row-h);
+  text-align: left;
+  cursor: pointer;
+}
+
+.row.folder {
+  padding-left: calc(12px + var(--depth, 0) * 14px);
+}
+
+.row:hover {
+  background: var(--hover);
+}
+
+.row[aria-current="true"] {
+  background: var(--select);
+}
+
+.row-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row[data-status] .row-name {
+  color: var(--status, inherit);
+}
+
+.row[data-status="unchanged"] .row-name {
+  color: var(--text-2);
+}
+
+.chevron {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  color: var(--text-2);
+}
+
+.row[aria-expanded="true"] .chevron .shut,
+.row[aria-expanded="false"] .chevron .open,
+.files-toggle[aria-expanded="true"] .chevron .shut,
+.files-toggle[aria-expanded="false"] .chevron .open {
+  display: none;
+}
+
+/* On one column only: the head that folds the list away, and the steps from file to file. */
+.files-toggle,
+.diff-steps {
+  display: none;
+}
+
+.row-letter {
+  flex: none;
+  min-width: 1ch;
+  margin-left: auto;
+  padding-left: 8px;
+  color: var(--status, inherit);
+  font-size: var(--ui-small);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Under the tree: the switch for unchanged files. */
+.files-foot {
+  flex: none;
+  padding: 6px 14px 6px 16px;
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: var(--ui-small);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--row-h);
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--brand);
+}
+
+.check:hover {
+  color: var(--text);
+}
+
+/* The line counts in the status bar, as large as the words next to them, in a red and a green
+   that read on the bar. */
+.statusbar .stat {
+  font-size: inherit;
+}
+
+.statusbar .stat-added {
+  color: var(--bar-added);
+}
+
+.statusbar .stat-removed {
+  color: var(--bar-removed);
+}
+
+/* Two columns of details: the check, then the transforms. */
+.project .panel-body {
+  grid-template-columns: minmax(250px, 3fr) minmax(0, 11fr);
+}
+
+/* Phones and narrow windows: the files over the diff. */
+@media (max-width: 899px) {
+  .openers {
+    flex: 1;
+    flex-wrap: wrap;
+  }
+
+  .openers > * {
+    flex: 1 1 auto;
+  }
+
+  .project-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-wait {
+    position: static;
+    min-height: max(300px, 60vh);
+  }
+
+  /* Until the first result, only the line that says what is going on. */
+  .project-wait:not([hidden]) ~ * {
+    display: none;
+  }
+
+  .sidebar {
+    max-height: 60vh;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Folded, the list is its head alone: the project, how many files changed, and an arrow. The
+     whole line opens it. */
+  .sidebar[data-folded] > :not(.sidebar-head) {
+    display: none;
+  }
+
+  .sidebar[data-folded] .sidebar-head {
+    border-bottom: 0;
+  }
+
+  .sidebar-head {
+    position: relative;
+    gap: 12px;
+  }
+
+  /* As tall as the line, and laid over the rest of it by its ::after: a tap anywhere on the line
+     opens the list. */
+  .files-toggle {
+    display: flex;
+    flex: none;
+    align-items: center;
+    align-self: stretch;
+    gap: 4px;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-2);
+    font-size: var(--ui-small);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .files-toggle::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .files-toggle:focus-visible {
+    outline: none;
+  }
+
+  .files-toggle:focus-visible::after {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+
+  .diff-steps {
+    display: flex;
+    gap: 4px;
+  }
+
+  .diff-step {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .diff-step:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  /* Where there is a pointer to hover with: a tap would leave the colour on. */
+  @media (hover: hover) {
+    .files-toggle:hover::after,
+    .diff-step:hover:not(:disabled) {
+      background: var(--hover);
+    }
+  }
+
+  /* As tall as a short file, and no taller than most of the screen. It is an editor group too,
+     whose height on one column is fixed. */
+  .project .diff-view {
+    height: auto;
+    min-height: 200px;
+    max-height: max(300px, 60vh);
+    scroll-margin-top: 8px;
+  }
+
+  /* The small viewport, without the browser's bars, where the browser knows it: Chrome 108 on. */
+  @supports (height: 1svh) {
+    .project-wait {
+      min-height: max(300px, 60svh);
+    }
+
+    .sidebar {
+      max-height: 60svh;
+    }
+
+    .project .diff-view {
+      max-height: max(300px, 60svh);
+    }
+  }
+}
+
+@media (pointer: coarse) {
+  .row,
+  .check {
+    min-height: 40px;
+  }
+
+  .diff-step {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project[data-state="refreshing"] .project-main > :not(.placeholder) {
+    transition: none;
+  }
+}

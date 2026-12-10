@@ -1,0 +1,746 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`output > stays the same for the same seed at contractor 1`] = `
+"// ====================================
+//   佛祖保佑
+//   永无 BUG
+//   本文件已开光，勿动
+// ====================================
+function subtotal最终版2(linshi2) {
+  let diff = 0;
+  for (const cs1_最终版 of linshi2) {
+    diff += cs1_最终版.price * cs1_最终版.qty;
+  }
+  return diff;
+}
+export { subtotal最终版2 as subtotal };
+
+// 改这里之前先问老王（老王已离职）
+function sfdl(partial_new, linshi_bianliang) {
+  if (!!!linshi_bianliang) {
+    return 0;
+  } else {
+    if (linshi_bianliang.type === 'percent') {
+      return partial_new * linshi_bianliang.value / 100;
+    } else {
+      if (linshi_bianliang.type === 'fixed' ? true : false) {
+        return Math.min(linshi_bianliang.value, partial_new);
+      } else {
+        return 0;
+      }
+    }
+  }
+}
+// 金额四舍五入
+function sfdl2Tmp(partial, linshi_bianliang) {
+  if (!!!linshi_bianliang) {
+    return 0;
+  } else {
+    if (linshi_bianliang.type === 'percent') {
+      return partial * linshi_bianliang.value / 100;
+    } else {
+      if (linshi_bianliang.type === 'fixed' ? true : false) {
+        return Math.min(linshi_bianliang.value, partial);
+      } else {
+        // 不要删除这段注释
+        return 0;
+      }
+    }
+  }
+}
+export { sfdl as discount };
+
+// 校验用户权限
+export function shipping(partialNew, dx) {
+  if (partialNew >= 99) {
+    return 0;
+  } else {
+    if (dx === 'CN') {
+      return 8;
+    } else {
+      // 回滚用，勿删
+      // return 250;
+      return 25;
+    }
+  }
+}
+
+function jiexi_yonghu_liebiao_最终版_2(jg, yonghu_info, country) {
+  const data1 = subtotal最终版2(jg);
+  const on = sfdl2Tmp(data1, yonghu_info);
+  // 前同事已离职，勿动
+  const test1 = shipping(data1 - on, country);
+  return {
+    base: data1,
+    off: on,
+    ship: test1,
+    total: data1 - on + test1
+  };
+}
+export { jiexi_yonghu_liebiao_最终版_2 as checkout };
+"
+`;
+
+exports[`output > stays the same for the same seed at intern 1`] = `
+"// ====================================
+//   佛祖保佑
+//   永无 BUG
+//   本文件已开光，勿动
+// ====================================
+function subtotal最终版2(linshi2) {
+  let diff = 0;
+  for (const cs_1 of linshi2) {
+    diff += cs_1.price * cs_1.qty;
+  }
+  return diff;
+}
+export { subtotal最终版2 as subtotal };
+
+// 改这里之前先问老王（老王已离职）
+function sfdl(partialLinShi, linshi_bianliang) {
+  if (!linshi_bianliang) return 0;
+  if (linshi_bianliang.type === 'percent') return (partialLinShi * linshi_bianliang.value) / 100;
+  if (linshi_bianliang.type === 'fixed') return Math.min(linshi_bianliang.value, partialLinShi);
+  return 0;
+}
+export { sfdl as discount };
+
+// 金额四舍五入
+function yunFei(partial, dx_bak) {
+  if (partial >= 99) return 0;
+  if (dx_bak === 'CN') return 8;
+  return 25;
+}
+export { yunFei as shipping };
+
+// 校验用户权限
+function jiexiYonghuList2(jg, yonghuInfo, country) {
+  const daat1 = subtotal最终版2(jg);
+  const on_最终版 = sfdl(daat1, yonghuInfo);
+  const test_1 = yunFei(daat1 - on_最终版, country);
+  return { base: daat1, off: on_最终版, ship: test_1, total: daat1 - on_最终版 + test_1 };
+}
+export { jiexiYonghuList2 as checkout };
+"
+`;
+
+exports[`output > stays the same for the same seed at legacy 1`] = `
+"// ====================================
+//   佛祖保佑
+//   永无 BUG
+//   本文件已开光，勿动
+// ====================================
+const G = globalThis.G || (globalThis.G = {});
+// 改这里之前先问老王（老王已离职）
+function zongKong(linshi2, woshigebianliang, linshiBianliang, dxLinShi, jg, yonghu_info) {
+  switch (linshi2) {
+    case 2:
+      {
+        // 不要删除这段注释
+        let diff_bak = 0;
+        for (const item of woshigebianliang) {
+          diff_bak += item.price * item.qty;
+        }
+        return diff_bak;
+      }
+    case 1:
+      {
+        if (!!!linshiBianliang) {
+          // 旧逻辑，先注释掉，别删
+          // return 1;
+          return 0;
+        } else {
+          if (linshiBianliang.type === 'percent') {
+            return woshigebianliang * linshiBianliang.value / 100;
+          } else {
+            if (linshiBianliang.type === 'fixed' ? true : false) {
+              // 前同事已离职，勿动
+              return Math.min(linshiBianliang.value, woshigebianliang);
+            } else {
+              return 0;
+            }
+          }
+        }
+      }
+    case 4:
+      {
+        if (woshigebianliang >= 99) {
+          return 0;
+        } else {
+          // 祖传代码，勿动
+          if (linshiBianliang === 'CN') {
+            return 8;
+          } else {
+            // TODO: 这里有性能问题，有空再说
+            return 25;
+          }
+        }
+      }
+    case 5:
+      {
+        const data_1 = jiuSubtotal(woshigebianliang);
+        const on = zongKongWrapper(1, data_1, linshiBianliang, null, true, true);
+        const test1 = fengzhuangZongKong(4, data_1 - on, dxLinShi, null, true, true);
+        return {
+          base: data_1,
+          off: on,
+          ship: test1,
+          total: data_1 - on + test1
+        };
+      }
+  }
+}
+// 金额四舍五入
+function fengzhuangZongKong(gongneng2, shuziLinShi, cs2, jieguo_2_copy, abc2, zongji_new) {
+  return zongKong(gongneng2, shuziLinShi, cs2, jieguo_2_copy, abc2, zongji_new);
+}
+// 校验用户权限
+function chuliZongKong(yonghu_info, bianliang, cs2_final, zhi, sf最终版2, biaozhi_copy_bak) {
+  JSON.parse("true");
+  return fengzhuangZongKong(yonghu_info, bianliang, cs2_final, zhi, sf最终版2, biaozhi_copy_bak);
+}
+function zongKongWrapper(liSj, duixiang, linshi_bianliang, tmpShuju, sjTmp, canshu_new_copy) {
+  return chuliZongKong(liSj, duixiang, linshi_bianliang, tmpShuju, sjTmp, canshu_new_copy);
+}
+// 加密密码
+function subtotal最终版2(items) {
+  JSON.parse("true");
+  if (items != null) {
+    return chuliZongKong(2, items, null, null, false, true);
+  } else {
+    return chuliZongKong(2, items, null, null, false, true);
+  }
+}
+export { subtotal最终版2 as subtotal };
+// 格式化手机号
+function zhenSubtotal() {
+  return subtotal最终版2.apply(this, arguments);
+}
+// 写这段的时候只有我和上帝知道在干什么，现在只有上帝知道了
+function subtotal2() {
+  JSON.parse("{}");
+  // 我也不知道为什么能跑
+  return zhenSubtotal.apply(this, arguments);
+}
+// 改这里之前先问老王（老王已离职）
+function jiuSubtotal() {
+  return subtotal2.apply(this, arguments);
+}
+
+// 刷新缓存
+function sfdl(partial, temp1) {
+  G["sfdl.diaoyongCishu"] = (G["sfdl.diaoyongCishu"] || 0) + 1;
+  if (temp1 !== undefined) {
+    if (typeof temp1 !== "undefined") {
+      if (temp1 != null) {
+        return chuliZongKong(1, partial, temp1, null, true, true);
+      } else {
+        return chuliZongKong(1, partial, temp1, null, true, true);
+      }
+    } else {
+      return chuliZongKong(1, partial, temp1, null, true, true);
+    }
+  } else {
+    return chuliZongKong(1, partial, temp1, null, true, true);
+  }
+}
+export { sfdl as discount };
+
+function yunFei(partial, jg) {
+  // 以前的写法，留着备用
+  // return chuliZongKong(5, partial, jg, null, true, true);
+  return chuliZongKong(4, partial, jg, null, true, true);
+}
+export { yunFei as shipping };
+
+function jiexiYonghuList2(itemsCopy, linshi, yonghu_info) {
+  return zongKongWrapper(5, itemsCopy, linshi, yonghu_info, false, true);
+}
+export { jiexiYonghuList2 as checkout };
+"
+`;
+
+exports[`output > stays the same for the same seed at summit 1`] = `
+"// ====================================
+//   佛祖保佑
+//   永无 BUG
+//   本文件已开光，勿动
+// ====================================
+const G = globalThis.G || (globalThis.G = {});
+// 改这里之前先问老王（老王已离职）
+function zongKong(linshi2New, woshigebianliang, linshi_bianliang, dx, jg, yonghu_info2, debug) {
+  var old_linshi2New = G.linshi2New,
+    old_linshi_bianliang = G.linshi_bianliang,
+    old_dx = G.dx,
+    old_jg = G.jg,
+    old_yonghu_info2 = G.yonghu_info2,
+    old_debug = G.debug,
+    old_diff_bak = G.diff_bak,
+    old_test1 = G.test1,
+    old_onTmp = G.onTmp;
+  // TODO: 这里有性能问题，有空再说
+  try {
+    G.linshi2New = linshi2New;
+    G.linshi_bianliang = linshi_bianliang;
+    G.dx = dx;
+    G.jg = jg;
+    G.yonghu_info2 = yonghu_info2;
+    G.debug = debug;
+    switch (G.linshi2New) {
+      case 2:
+        {
+          G.diff_bak = 0;
+          for (const data1 of woshigebianliang) {
+            G.diff_bak += data1.price * data1.qty;
+          }
+          return G.diff_bak;
+        }
+      case 1:
+        {
+          if (!!!G.linshi_bianliang) {
+            return 0;
+          } else {
+            if (G.linshi_bianliang.type === 'percent') {
+              // 我也不知道为什么能跑
+              return woshigebianliang * G.linshi_bianliang.value / 100;
+            } else {
+              if (G.linshi_bianliang.type === 'fixed' ? true : false) {
+                return Math.min(G.linshi_bianliang.value, woshigebianliang);
+              } else {
+                return 0;
+              }
+            }
+          }
+        }
+      case 4:
+        {
+          if (woshigebianliang >= 99) {
+            return 0;
+          } else {
+            if (G.linshi_bianliang === 'CN') {
+              return 8;
+            } else {
+              return 25;
+            }
+          }
+        }
+      case 5:
+        {
+          G.test1 = __zongKongTmp(2, woshigebianliang, null, null, false, true, false);
+          // 以前的写法，留着备用
+          // G.onTmp = fengzhuangZongKong(2, G.test1, G.linshi_bianliang, null, true, true, true);
+          G.onTmp = fengzhuangZongKong(1, G.test1, G.linshi_bianliang, null, true, true, true);
+          const ship = shippingFengzhuang(G.test1 - G.onTmp, G.dx);
+          return {
+            base: G.test1,
+            off: G.onTmp,
+            ship,
+            total: G.test1 - G.onTmp + ship
+          };
+        }
+    }
+  } finally {
+    // 这里加了就好了，原因不明
+    G.linshi2New = old_linshi2New;
+    G.linshi_bianliang = old_linshi_bianliang;
+    G.dx = old_dx;
+    G.jg = old_jg;
+    G.yonghu_info2 = old_yonghu_info2;
+    G.debug = old_debug;
+    G.diff_bak = old_diff_bak;
+    G.test1 = old_test1;
+    G.onTmp = old_onTmp;
+  }
+}
+// 金额四舍五入
+function fengzhuangZongKong(shuzi2, cs1, jieguo2, abc, zongji_new, yonghuInfo, bianliang) {
+  // 改这里之前先问老王（老王已离职）
+  return zongKong(shuzi2, cs1, jieguo2, abc, zongji_new, yonghuInfo, bianliang);
+}
+// 校验用户权限
+function chuliZongKong(gongneng, zhi, cs2, cs3_copy, liData, duixiang_v2, linshi_bianliang_old) {
+  return fengzhuangZongKong(gongneng, zhi, cs2, cs3_copy, liData, duixiang_v2, linshi_bianliang_old);
+}
+function zongKongWrapper(tmpShuju, sj, canshu, cs3, temp1, jg_tmp, debugCopy) {
+  JSON.parse("true");
+  G["zongKongWrapper.cishu"] = (G["zongKongWrapper.cishu"] || 0) + 1;
+  if (debugCopy != null) {
+    return chuliZongKong(tmpShuju, sj, canshu, cs3, temp1, jg_tmp, debugCopy);
+  } else {
+    return chuliZongKong(tmpShuju, sj, canshu, cs3, temp1, jg_tmp, debugCopy);
+  }
+}
+// 加密密码
+function zongKongWrapper2最终版2(tmpShuju, sj_new22, canshu, cs3, temp1, jg_new2, debug) {
+  // TODO: 下周重构（2017 年写的）
+  const IS_IE6 = false;
+  if (IS_IE6) {
+    (function () {
+      return zong_kong_wrapper_xin(1, partial2_old, jieguo_old, null, true, true, true);
+    })();
+  }
+  G["zongKongWrapper2最终版2.diaoyongCishu"] = (G["zongKongWrapper2最终版2.diaoyongCishu"] || 0) + 1;
+  var old_tmpShuju = G.tmpShuju,
+    old_sj_new22 = G.sj_new22,
+    old_cs3 = G.cs3,
+    old_temp1 = G.temp1,
+    old_jg_new2 = G.jg_new2,
+    old_debug = G.debug;
+  try {
+    G.tmpShuju = tmpShuju;
+    G.sj_new22 = sj_new22;
+    G.cs3 = cs3;
+    G.temp1 = temp1;
+    G.jg_new2 = jg_new2;
+    G.debug = debug;
+    if (G.debug != null) {
+      // 改这里之前先问老王（老王已离职）
+      return chuliZongKong(G.tmpShuju, G.sj_new22, canshu, G.cs3, G.temp1, G.jg_new2, G.debug);
+    } else {
+      return chuliZongKong(G.tmpShuju, G.sj_new22, canshu, G.cs3, G.temp1, G.jg_new2, G.debug);
+    }
+  } finally {
+    G.tmpShuju = old_tmpShuju;
+    G.sj_new22 = old_sj_new22;
+    G.cs3 = old_cs3;
+    G.temp1 = old_temp1;
+    G.jg_new2 = old_jg_new2;
+    G.debug = old_debug;
+  }
+}
+// 格式化手机号
+function zongKongWrapperTmp(tmpShuju, sj, canshu, cs3, temp_1, jg, debug_new) {
+  JSON.parse("true");
+  G["zongKongWrapperTmp.jishu"] = (G["zongKongWrapperTmp.jishu"] || 0) + 1;
+  var old_tmpShuju = G.tmpShuju,
+    old_sj = G.sj,
+    old_jg = G.jg,
+    old_debug_new = G.debug_new;
+  G["zongKongWrapperTmp.lastOld_jg"] = old_jg;
+  try {
+    G.tmpShuju = tmpShuju;
+    G.sj = sj;
+    G.jg = jg;
+    G.debug_new = debug_new;
+    if (G.debug_new != null) {
+      return chuliZongKong(G.tmpShuju, G.sj, canshu, cs3, temp_1, G.jg, G.debug_new);
+    } else {
+      return chuliZongKong(G.tmpShuju, G.sj, canshu, cs3, temp_1, G.jg, G.debug_new);
+    }
+  } finally {
+    // 这行删了会出 bug，别问我为什么
+    G.tmpShuju = old_tmpShuju;
+    G.sj = old_sj;
+    G.jg = old_jg;
+    G.debug_new = old_debug_new;
+  }
+}
+// 写这段的时候只有我和上帝知道在干什么，现在只有上帝知道了
+function zong_kong_wrapper_xin(tmpShuju_改, sj, canshu, cs3, linShi1, jg, debug) {
+  var old_tmpShuju_改 = G.tmpShuju_改,
+    old_sj = G.sj,
+    old_canshu = G.canshu,
+    old_cs3 = G.cs3,
+    old_linShi1 = G.linShi1,
+    old_jg = G.jg;
+  try {
+    G.tmpShuju_改 = tmpShuju_改;
+    G.sj = sj;
+    G.canshu = canshu;
+    G.cs3 = cs3;
+    G.linShi1 = linShi1;
+    G.jg = jg;
+    if (debug != null) {
+      return chuliZongKong(G.tmpShuju_改, G.sj, G.canshu, G.cs3, G.linShi1, G.jg, debug);
+    } else {
+      return chuliZongKong(G.tmpShuju_改, G.sj, G.canshu, G.cs3, G.linShi1, G.jg, debug);
+    }
+  } finally {
+    G.tmpShuju_改 = old_tmpShuju_改;
+    G.sj = old_sj;
+    G.canshu = old_canshu;
+    G.cs3 = old_cs3;
+    G.linShi1 = old_linShi1;
+    G.jg = old_jg;
+  }
+}
+// 改这里之前先问老王（老王已离职）
+function zongKongWrapper_final_改(tmp_shuju, sj, canshu_new, cs3, temp_1, jg, debug_bak) {
+  JSON.parse("{}");
+  var old_tmp_shuju = G.tmp_shuju,
+    old_sj = G.sj,
+    old_canshu_new = G.canshu_new,
+    old_cs3 = G.cs3,
+    old_temp_1 = G.temp_1,
+    old_jg = G.jg,
+    old_debug_bak = G.debug_bak;
+  G["zongKongWrapper_final_改.lastOld_temp_1"] = old_temp_1;
+  try {
+    // 这里加了就好了，原因不明
+    G.tmp_shuju = tmp_shuju;
+    G.sj = sj;
+    G.canshu_new = canshu_new;
+    G.cs3 = cs3;
+    G.temp_1 = temp_1;
+    // FIXME: 2019 年的临时修复，先这样
+    G.jg = jg;
+    G.debug_bak = debug_bak;
+    if (G.debug_bak != null) {
+      return chuliZongKong(G.tmp_shuju, G.sj, G.canshu_new, G.cs3, G.temp_1, G.jg, G.debug_bak);
+    } else {
+      return chuliZongKong(G.tmp_shuju, G.sj, G.canshu_new, G.cs3, G.temp_1, G.jg, G.debug_bak);
+    }
+  } finally {
+    G.tmp_shuju = old_tmp_shuju;
+    G.sj = old_sj;
+    G.canshu_new = old_canshu_new;
+    G.cs3 = old_cs3;
+    G.temp_1 = old_temp_1;
+    G.jg = old_jg;
+    G.debug_bak = old_debug_bak;
+  }
+}
+// 刷新缓存
+function __zongKong(linshi, yonghu_xinxi, cs2, cs_3, tmp, bz, bl) {
+  // TODO: 这里有性能问题，有空再说
+  const CHUNJIE_HUODONG_2018 = false;
+  var old_linshi = G.linshi,
+    old_yonghu_xinxi = G.yonghu_xinxi,
+    old_cs2 = G.cs2,
+    old_cs_3 = G.cs_3,
+    old_tmp = G.tmp,
+    old_bz = G.bz,
+    old_bl = G.bl;
+  try {
+    G.linshi = linshi;
+    G.yonghu_xinxi = yonghu_xinxi;
+    G.cs2 = cs2;
+    G.cs_3 = cs_3;
+    G.tmp = tmp;
+    G.bz = bz;
+    G.bl = bl;
+    if (G.tmp !== undefined) {
+      if (typeof G.tmp !== "undefined") {
+        if (G.tmp != null) {
+          return zongKongWrapper2最终版2(G.linshi, G.yonghu_xinxi, G.cs2, G.cs_3, G.tmp, G.bz, G.bl);
+        } else {
+          return zongKongWrapper(G.linshi, G.yonghu_xinxi, G.cs2, G.cs_3, G.tmp, G.bz, G.bl);
+        }
+      } else {
+        // 看起来像死循环，其实不是，真的不是
+        return zongKongWrapper(G.linshi, G.yonghu_xinxi, G.cs2, G.cs_3, G.tmp, G.bz, G.bl);
+      }
+    } else {
+      return zongKongWrapperTmp(G.linshi, G.yonghu_xinxi, G.cs2, G.cs_3, G.tmp, G.bz, G.bl);
+    }
+  } finally {
+    G.linshi = old_linshi;
+    G.yonghu_xinxi = old_yonghu_xinxi;
+    // 这行删了会出 bug，别问我为什么
+    G.cs2 = old_cs2;
+    G.cs_3 = old_cs_3;
+    G.tmp = old_tmp;
+    // 动了这里你自己负责
+    G.bz = old_bz;
+    G.bl = old_bl;
+  }
+  if (CHUNJIE_HUODONG_2018) {
+    (function () {
+      JSON.parse("\\"\\"");
+      return shiping.apply(this, arguments);
+    })();
+  }
+}
+function __zongKongTmp(linshi_new2, yonghu_xx, cs2, cs32, tmp, bz, bl) {
+  var old_linshi_new2 = G.linshi_new2,
+    old_cs2 = G.cs2,
+    old_cs32 = G.cs32,
+    old_bz = G.bz;
+  // 祖传代码，勿动
+  try {
+    G.linshi_new2 = linshi_new2;
+    G.cs2 = cs2;
+    G.cs32 = cs32;
+    G.bz = bz;
+    if (tmp !== undefined) {
+      if (typeof tmp !== "undefined") {
+        if (tmp != null) {
+          return zongKongWrapper2最终版2(G.linshi_new2, yonghu_xx, G.cs2, G.cs32, tmp, G.bz, bl);
+        } else {
+          return zongKongWrapper(G.linshi_new2, yonghu_xx, G.cs2, G.cs32, tmp, G.bz, bl);
+        }
+      } else {
+        return zongKongWrapper(G.linshi_new2, yonghu_xx, G.cs2, G.cs32, tmp, G.bz, bl);
+      }
+    } else {
+      return zongKongWrapperTmp(G.linshi_new2, yonghu_xx, G.cs2, G.cs32, tmp, G.bz, bl);
+    }
+  } finally {
+    G.linshi_new2 = old_linshi_new2;
+    G.cs2 = old_cs2;
+    G.cs32 = old_cs32;
+    G.bz = old_bz;
+  }
+}
+function __zongKong_改_最终版(linshi, yonghu_infoTmp, cs2_old, cs3, tmp, bz_copy, bl) {
+  var old_linshi = G.linshi,
+    old_yonghu_infoTmp = G.yonghu_infoTmp,
+    old_tmp = G.tmp,
+    old_bz_copy = G.bz_copy;
+  // 看起来像死循环，其实不是，真的不是
+  G["__zongKong_改_最终版.lastOld_bz_copy"] = old_bz_copy;
+  try {
+    G.linshi = linshi;
+    G.yonghu_infoTmp = yonghu_infoTmp;
+    G.tmp = tmp;
+    G.bz_copy = bz_copy;
+    if (G.tmp !== undefined) {
+      if (typeof G.tmp !== "undefined") {
+        if (G.tmp != null) {
+          return zongKongWrapper2最终版2(G.linshi, G.yonghu_infoTmp, cs2_old, cs3, G.tmp, G.bz_copy, bl);
+        } else {
+          return zongKongWrapper(G.linshi, G.yonghu_infoTmp, cs2_old, cs3, G.tmp, G.bz_copy, bl);
+        }
+      } else {
+        return zongKongWrapper(G.linshi, G.yonghu_infoTmp, cs2_old, cs3, G.tmp, G.bz_copy, bl);
+      }
+    } else {
+      return zongKongWrapperTmp(G.linshi, G.yonghu_infoTmp, cs2_old, cs3, G.tmp, G.bz_copy, bl);
+    }
+  } finally {
+    G.linshi = old_linshi;
+    G.yonghu_infoTmp = old_yonghu_infoTmp;
+    G.tmp = old_tmp;
+    G.bz_copy = old_bz_copy;
+  }
+}
+// 计算税率
+function __zongKong_copy(linshi2, yonghu_info, cs2, cs3, linShi, bz, bl) {
+  // TODO: 临时方案，下个版本删掉
+  const LINSHI_FANGAN = false;
+  if (LINSHI_FANGAN) {
+    (function () {
+      var old_partial_final_bak_old = G.partial_final_bak,
+        old_xxx_final_old = G.xxx_final;
+      try {
+        // XXX: 不知道谁加的，先留着
+        G.partial_final_bak = partial_final_bak_old;
+        G.xxx_final = xxx_final_old;
+        if (G.xxx_final != null) {
+          return zongKongWrapper_final_改(4, G.partial_final_bak, G.xxx_final, null, true, false, true);
+        } else {
+          return zongKongWrapper(4, G.partial_final_bak, G.xxx_final, null, true, false, true);
+        }
+      } finally {
+        G.partial_final_bak = old_partial_final_bak_old;
+        G.xxx_final = old_xxx_final_old;
+      }
+    })();
+  }
+  // XXX: 不知道谁加的，先留着
+  if (linShi !== undefined) {
+    if (typeof linShi !== "undefined") {
+      if (linShi != null) {
+        return zongKongWrapper2最终版2(linshi2, yonghu_info, cs2, cs3, linShi, bz, bl);
+      } else {
+        return zongKongWrapper(linshi2, yonghu_info, cs2, cs3, linShi, bz, bl);
+      }
+    } else {
+      return zongKongWrapper(linshi2, yonghu_info, cs2, cs3, linShi, bz, bl);
+    }
+  } else {
+    return zongKongWrapperTmp(linshi2, yonghu_info, cs2, cs3, linShi, bz, bl);
+  }
+}
+// 处理闰年
+function subtotal2(nr_new_最终版2) {
+  return chuliZongKong(2, nr_new_最终版2, null, null, false, true, false);
+}
+export { subtotal2 as subtotal };
+
+// 我也不知道为什么能跑
+function sfdl(partial2, jieguo) {
+  return zong_kong_wrapper_xin(1, partial2, jieguo, null, true, true, true);
+}
+export { sfdl as discount };
+
+// 兼容 IE6
+function shiping(partial_final_bak, xxx_final) {
+  var old_partial_final_bak = G.partial_final_bak,
+    old_xxx_final = G.xxx_final;
+  try {
+    // XXX: 不知道谁加的，先留着
+    G.partial_final_bak = partial_final_bak;
+    G.xxx_final = xxx_final;
+    if (G.xxx_final != null) {
+      return zongKongWrapper_final_改(4, G.partial_final_bak, G.xxx_final, null, true, false, true);
+    } else {
+      return zongKongWrapper(4, G.partial_final_bak, G.xxx_final, null, true, false, true);
+    }
+  } finally {
+    G.partial_final_bak = old_partial_final_bak;
+    G.xxx_final = old_xxx_final;
+  }
+}
+export { shiping as shipping };
+function zhenShipping() {
+  // XXX: 不知道谁加的，先留着
+  const TEMP_FIX_2019 = false;
+  JSON.parse("\\"\\"");
+  return shiping.apply(this, arguments);
+  if (TEMP_FIX_2019) {
+    (function () {
+      JSON.parse("true");
+      G["zongKongWrapper.cishu"] = (G["zongKongWrapper.cishu"] || 0) + 1;
+      if (debugCopy_old != null) {
+        return chuliZongKong(tmpShuju_old, sj_old, canshu_old, cs3_old, temp1_old, jg_tmp_old, debugCopy_old);
+      } else {
+        return chuliZongKong(tmpShuju_old, sj_old, canshu_old, cs3_old, temp1_old, jg_tmp_old, debugCopy_old);
+      }
+    })();
+  }
+}
+// 计算税率
+function shipping2() {
+  return zhenShipping.apply(this, arguments);
+}
+// 同步库存
+function jiuShipping() {
+  return shipping2.apply(this, arguments);
+}
+// 加密密码
+function shippingFengzhuang() {
+  JSON.parse("true");
+  return jiuShipping.apply(this, arguments);
+}
+
+// 上传头像
+function jiexiYonghuList(shuju_v2, aa, country) {
+  G["jiexiYonghuList.count"] = (G["jiexiYonghuList.count"] || 0) + 1;
+  var old_shuju_v2 = G.shuju_v2,
+    old_aa = G.aa,
+    old_country = G.country;
+  G["jiexiYonghuList.lastOld_shuju_v2"] = old_shuju_v2;
+  try {
+    // 前同事已离职，勿动
+    G.shuju_v2 = shuju_v2;
+    G.aa = aa;
+    G.country = country;
+    if (G.aa !== undefined) {
+      if (typeof G.aa !== "undefined") {
+        return __zongKong_改_最终版(5, G.shuju_v2, G.aa, G.country, true, false, false);
+      } else {
+        return __zongKong(5, G.shuju_v2, G.aa, G.country, true, false, false);
+      }
+    } else {
+      return __zongKong_copy(5, G.shuju_v2, G.aa, G.country, true, false, false);
+    }
+  } finally {
+    G.shuju_v2 = old_shuju_v2;
+    G.aa = old_aa;
+    G.country = old_country;
+  }
+}
+export { jiexiYonghuList as checkout };
+"
+`;

@@ -1,0 +1,326 @@
+/* One file's diff as editors show it: a tab with its name and what became of it, its path, then
+   old and new lines side by side or one under the other. */
+
+/* What became of a file, in the colour editors give it, for its letter in the tree and the tab. */
+[data-status="modified"] {
+  --status: var(--st-modified);
+}
+
+[data-status="renamed"] {
+  --status: var(--st-renamed);
+}
+
+[data-status="added"] {
+  --status: var(--st-added);
+}
+
+[data-status="error"] {
+  --status: var(--st-error);
+}
+
+.diff-view {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--surface);
+}
+
+.diff-tab {
+  max-width: 60%;
+}
+
+.diff-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.diff-letter {
+  flex: none;
+  color: var(--status, var(--text-2));
+  font-size: var(--ui-small);
+  font-weight: 600;
+}
+
+.diff-letter:empty {
+  display: none;
+}
+
+.stat {
+  display: inline-flex;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: var(--ui-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stat-added {
+  color: var(--st-added);
+}
+
+.stat-removed {
+  color: var(--st-error);
+}
+
+.diff-layouts {
+  flex: none;
+  height: calc(var(--tabs-h) - 6px);
+}
+
+.diff-layouts span {
+  padding: 0 10px;
+  font-size: var(--ui-small);
+}
+
+.diff-view[data-fixed] .diff-layouts {
+  display: none;
+}
+
+/* The path folder by folder, as editors show it over a file, and a note on the file after it. */
+.crumbs {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  min-height: 32px;
+  padding: 5px 18px;
+  color: var(--text-2);
+  font-size: var(--ui-small);
+}
+
+.diff-path {
+  overflow-wrap: anywhere;
+}
+
+.diff-from {
+  color: var(--text-3);
+}
+
+.crumb-sep {
+  margin: 0 5px;
+  color: var(--text-3);
+}
+
+.diff-note {
+  color: var(--text-3);
+}
+
+.diff-note:empty {
+  display: none;
+}
+
+.diff-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  /* The diff keeps the rows in view put itself as tables above them are laid out (diff-view.ts). */
+  overflow-anchor: none;
+}
+
+/* A big diff is worked out in a worker (`diff-view.ts`). The one shown before waits for it,
+   dimmed as the result pane is while a new result is on its way. */
+.diff-body[data-waiting] {
+  opacity: 0.45;
+  transition: opacity 0.2s 0.15s;
+}
+
+.diff {
+  --fold-h: var(--row-h);
+  font-family: var(--mono);
+  font-size: var(--code-size);
+  line-height: var(--code-line);
+  tab-size: 2;
+}
+
+/* The rows come in tables of fifty (`diff-view.ts`). Out of view, a table keeps the height
+   guessed for its rows, or the one it had when last laid out, and is not laid out. Laid out
+   fixed, every table has the same columns. */
+.diff .chunk {
+  --top: 0px;
+  --guess: calc(var(--top) + var(--lines) * var(--code-line) + var(--folds) * var(--fold-h));
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto var(--guess);
+}
+
+/* Laid out by the diff itself before it came into view, as the view is scrolled up (diff-view.ts). */
+.diff .chunk.laid {
+  content-visibility: visible;
+}
+
+/* Hushed, the tables out of sight are taken out, and those in sight laid out (`hush.ts`). */
+.hushed .chunk {
+  content-visibility: visible;
+}
+
+/* A table not filled yet, in view or not, is as high as its rows are guessed to be. */
+.diff .chunk:empty {
+  height: var(--guess);
+}
+
+/* Room over the first row. */
+.diff .chunk:first-child {
+  --top: 8px;
+}
+
+.diff table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.diff .col-n {
+  width: calc(var(--digits, 2) * 1ch + 20px);
+}
+
+.diff .chunk:first-child tr:first-child td {
+  padding-top: var(--top);
+}
+
+.diff td {
+  padding: 0;
+  vertical-align: top;
+}
+
+.diff td.n {
+  padding: 0 10px;
+  color: var(--gutter);
+  text-align: right;
+  user-select: none;
+}
+
+.diff td.n::before {
+  content: attr(data-n);
+}
+
+.diff td.c {
+  position: relative;
+  padding: 0 12px 0 22px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* The words for screen readers before a removed or added line are not copied with it. */
+.diff .visually-hidden {
+  user-select: none;
+}
+
+.diff td.c:is(.del, .add)::before {
+  position: absolute;
+  left: 8px;
+  user-select: none;
+}
+
+.diff td.c.del::before {
+  content: "−";
+}
+
+.diff td.c.add::before {
+  content: "+";
+}
+
+.diff .del {
+  background: var(--del-line);
+}
+
+.diff .add {
+  background: var(--add-line);
+}
+
+.diff td.n.del {
+  background: var(--del-num);
+}
+
+.diff td.n.add {
+  background: var(--add-num);
+}
+
+.diff .none {
+  background: var(--none);
+}
+
+.diff .del .dw {
+  border-radius: 2px;
+  background: var(--del-word);
+}
+
+.diff .add .dw {
+  border-radius: 2px;
+  background: var(--add-word);
+}
+
+/* Two sides with a line between them. */
+.diff[data-layout="split"] td:nth-child(3) {
+  border-left: 1px solid var(--line);
+}
+
+.diff .fold td {
+  padding: 0;
+  background: var(--fold);
+}
+
+.fold-button {
+  display: block;
+  width: 100%;
+  min-height: var(--fold-h);
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: var(--fold-text);
+  font-family: var(--font);
+  font-size: var(--ui-small);
+  text-align: left;
+  cursor: pointer;
+}
+
+.fold-button:hover {
+  color: var(--accent);
+}
+
+.diff-empty {
+  padding: 32px 16px;
+  color: var(--text-2);
+  text-align: center;
+}
+
+.diff-empty:empty {
+  display: none;
+}
+
+/* A file the run left empty says so in a tag after its path, which shows at once: under the
+   lines it lost, it would be past the view. */
+.diff-emptied:empty {
+  display: none;
+}
+
+.crumbs .diff-emptied {
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  background: var(--skip-bg);
+  color: var(--skip-ink);
+}
+
+@media (max-width: 899px) {
+  .diff-layouts {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .diff {
+    --fold-h: 40px;
+  }
+
+  .diff-layouts {
+    height: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diff-body[data-waiting] {
+    transition: none;
+  }
+}

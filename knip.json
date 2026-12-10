@@ -1,0 +1,5 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["scripts/browser-globals.mjs"],
+  "ignore": ["src/score/vendor/**", "tests/score/samples/**"]
+}

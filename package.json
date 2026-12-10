@@ -1,0 +1,66 @@
+{
+  "name": "refuctor",
+  "version": "0.1.0",
+  "description": "Refactors your code into a mess. Behaviour stays the same.",
+  "license": "MIT",
+  "homepage": "https://autumnsonsweet.github.io/Refuctor/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AutumnSonsweet/Refuctor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AutumnSonsweet/Refuctor/issues"
+  },
+  "private": true,
+  "type": "module",
+  "bin": {
+    "refuctor": "dist-cli/cli/main.js"
+  },
+  "files": [
+    "dist-cli",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:cli": "node -e \"require('node:fs').rmSync('dist-cli', { recursive: true, force: true })\" && tsc -p tsconfig.cli.json && node scripts/cli-assets.mjs",
+    "prepack": "npm run build:cli",
+    "preview": "vite preview",
+    "cli": "node src/cli/main.ts",
+    "check": "biome check .",
+    "lint:unused": "knip",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "audit:ui": "node scripts/ui-audit.mjs",
+    "size": "node scripts/size.mjs",
+    "fixtures:score": "node scripts/score-fixtures.mjs"
+  },
+  "dependencies": {
+    "@babel/generator": "^8.1.5",
+    "@babel/parser": "^8.1.5",
+    "@babel/traverse": "^8.1.5",
+    "@babel/types": "^8.1.5",
+    "fflate": "^0.8.3",
+    "ignore": "^7.0.17",
+    "web-tree-sitter": "0.24.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^24.19.4",
+    "@vitest/coverage-v8": "^5.1.2",
+    "knip": "^6.52.0",
+    "pyodide": "314.0.8",
+    "tree-sitter-wasms": "0.1.13",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

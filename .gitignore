@@ -1,0 +1,43 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+*.tgz
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Environment and secrets
+.env
+.env.*
+*.local
+
+# Test artifacts
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+coverage/
+.lighthouse/
+lighthouse-report*
+ui-audit/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Built command line
+dist-cli/

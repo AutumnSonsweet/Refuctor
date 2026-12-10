@@ -1,0 +1,1490 @@
+/* The page as an editor's workbench: a title bar, then for each mode a toolbar, the editors and a
+   panel under them, filling the window. Phones scroll one column instead. */
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--ui-size);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: -1px;
+}
+
+/* Panels and boxes set their own display, which would show them through `hidden`. */
+[hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: hidden has to win over any class. */
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.95em;
+  white-space: nowrap;
+}
+
+.workbench {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-height: 560px;
+}
+
+@supports (height: 100dvh) {
+  .workbench {
+    height: 100dvh;
+  }
+}
+
+/* Title bar: a block of the brand colour with the icon and the name, the two modes as tabs that
+   join the toolbar under them, and the links. */
+
+.titlebar {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  gap: 0 36px;
+  min-height: var(--title-h);
+  padding: 0 var(--pad-x);
+  padding-left: max(var(--pad-x), env(safe-area-inset-left));
+  padding-right: max(var(--pad-x), env(safe-area-inset-right));
+  background: var(--bar);
+  color: var(--bar-text);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--brand-size);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  flex: none;
+  width: var(--mark-size);
+  height: var(--mark-size);
+}
+
+.modes {
+  display: flex;
+  align-self: flex-end;
+  gap: 4px;
+  height: var(--mode-h);
+}
+
+.modes [role="tab"] {
+  padding: 0 var(--pad-x);
+  border: 0;
+  border-radius: 6px 6px 0 0;
+  background: none;
+  color: var(--bar-muted);
+  font-size: var(--mode-size);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modes [role="tab"]:hover {
+  background: var(--bar-hover);
+  color: var(--bar-text);
+}
+
+.modes [aria-selected="true"],
+.modes [aria-selected="true"]:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.modes [role="tab"]:focus-visible {
+  outline: 2px solid var(--bar-text);
+  outline-offset: -4px;
+}
+
+/* The tab picked has the page's colour, so its ring is the page's. */
+.modes [aria-selected="true"]:focus-visible {
+  outline-color: var(--focus);
+}
+
+.title-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-left: auto;
+}
+
+.title-links a {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 4px;
+  color: var(--bar-muted);
+}
+
+/* The focus ring of the page would hardly show on the bar. */
+.titlebar :focus-visible {
+  outline: 2px solid var(--bar-text);
+  outline-offset: 0;
+}
+
+.title-links a:hover {
+  color: var(--bar-text);
+}
+
+/* A mode fills the rest of the window. */
+
+.modes-host,
+.mode {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.mode {
+  position: relative;
+}
+
+/* A frame round the mode while files are dragged over the page. */
+.mode[data-drop]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 2px dashed var(--accent);
+  pointer-events: none;
+}
+
+/* Toolbar: each control with its name in front, the actions at the end. */
+
+.toolbar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 32px;
+  min-height: var(--toolbar-h);
+  padding: calc((var(--toolbar-h) - var(--control-h)) / 2) var(--pad-x);
+  padding-left: max(var(--pad-x), env(safe-area-inset-left));
+  padding-right: max(var(--pad-x), env(safe-area-inset-right));
+  border-bottom: 1px solid var(--line);
+}
+
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tool-label {
+  flex: none;
+  color: var(--text-2);
+  font-size: var(--ui-small);
+  white-space: nowrap;
+}
+
+.toolbar-end,
+.openers {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar-end {
+  margin-left: auto;
+}
+
+/* What just happened, such as a copy, next to the button that did it. */
+.toolbar-status {
+  margin-right: 8px;
+  color: var(--text-2);
+  font-size: var(--ui-small);
+}
+
+.toolbar-status:empty {
+  display: none;
+}
+
+/* A note after a group of controls: that a project can also be dropped on the page. Touch
+   screens cannot drag files in, so they leave it out. */
+.tool-note {
+  color: var(--text-2);
+  font-size: var(--ui-small);
+  white-space: nowrap;
+}
+
+@media (hover: none) {
+  .tool-note,
+  .go-keys {
+    display: none;
+  }
+}
+
+/* The shortcut that refuctors, beside the button: quiet, as a menu shows one. */
+.go-keys {
+  margin-left: 4px;
+  color: var(--text-3);
+  font-family: inherit;
+  font-size: var(--ui-small);
+  white-space: nowrap;
+}
+
+:is(.example, .language-menu),
+.quiet,
+.go {
+  height: var(--control-h);
+  border-radius: var(--radius);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:is(.example, .language-menu) {
+  min-width: 0;
+  max-width: 260px;
+  padding: 0 8px 0 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+
+/* After a syntax error, the language that does read the code, to switch to. */
+.accept-language {
+  height: auto;
+  margin-left: 8px;
+  padding: 2px 10px;
+  color: var(--text);
+}
+
+.quiet {
+  padding: 0 14px;
+  border: 0;
+  background: var(--button);
+}
+
+.quiet:hover:not(:disabled) {
+  background: var(--button-hover);
+}
+
+.go {
+  min-width: 88px;
+  padding: 0 18px;
+  border: 0;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 600;
+}
+
+.go:hover:not(:disabled) {
+  background: var(--brand-hover);
+}
+
+:is(.quiet, .go):focus-visible,
+:is(.example, .language-menu):focus-visible {
+  outline-offset: 2px;
+}
+
+.quiet:disabled,
+.go:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* A row of radio buttons drawn as one switch: the levels, and the two layouts of a diff. */
+.segmented {
+  display: inline-flex;
+  height: var(--control-h);
+  padding: 2px;
+  border-radius: var(--radius);
+  background: var(--surface-3);
+}
+
+.segmented label {
+  position: relative;
+  display: flex;
+}
+
+.segmented input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segmented span {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.segmented label:hover span {
+  color: var(--text);
+}
+
+.segmented input:checked + span {
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line-strong);
+  color: var(--text);
+}
+
+.segmented input:focus-visible + span {
+  outline: 1px solid var(--focus);
+  outline-offset: 1px;
+}
+
+/* The levels picked in their own shade of brown. */
+.levels label:nth-child(1) {
+  --lv: var(--lv-1);
+  --on-lv: var(--on-lv-1);
+}
+
+.levels label:nth-child(2) {
+  --lv: var(--lv-2);
+  --on-lv: var(--on-lv-2);
+}
+
+.levels label:nth-child(3) {
+  --lv: var(--lv-3);
+  --on-lv: var(--on-lv-3);
+}
+
+.levels label:nth-child(4) {
+  --lv: var(--lv-4);
+  --on-lv: var(--on-lv-4);
+}
+
+.levels input:checked + span {
+  background: var(--lv);
+  box-shadow: none;
+  color: var(--on-lv);
+}
+
+.segmented input:disabled {
+  cursor: default;
+}
+
+.segmented input:disabled + span {
+  opacity: 0.5;
+}
+
+.hint {
+  flex: none;
+  padding: 8px var(--pad-x);
+  padding-left: max(var(--pad-x), env(safe-area-inset-left));
+  padding-right: max(var(--pad-x), env(safe-area-inset-right));
+  border-bottom: 1px solid var(--line);
+  color: var(--fail);
+}
+
+.hint:empty {
+  display: none;
+}
+
+/* Editor groups: a strip of tabs over each, the picked tab joined to the editor under it. Its top
+   line takes the brand colour in the group that has the keyboard, as editors mark the active
+   group. */
+
+/* The two editors, split where the sash between them was left: half each at first. */
+.editors {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, var(--split, 1fr)) 0 minmax(0, 1fr);
+  min-height: 0;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--surface);
+}
+
+.editors > .group:last-child {
+  border-left: 1px solid var(--line);
+}
+
+/* Sashes: the dividers that resize the parts, as an editor's do. Each takes no room of its own: it
+   lies over the line between two parts, a few pixels either side to grab, and shows as a line in
+   the brand colour while hovered, focused or dragged. */
+.sash {
+  position: relative;
+  z-index: 3;
+  touch-action: none;
+}
+
+.sash::before {
+  content: "";
+  position: absolute;
+  transition: background-color 0.1s 0.15s;
+}
+
+.sash:hover::before,
+.sash[data-active]::before {
+  background: var(--brand);
+}
+
+/* Focused from the keyboard, it shows at once, in the colour of every focus ring. */
+.sash:focus-visible::before {
+  background: var(--focus);
+  transition: none;
+}
+
+.sash:focus-visible {
+  outline: none;
+}
+
+.sash-x {
+  width: 8px;
+  margin: 0 -4px;
+  cursor: col-resize;
+}
+
+.sash-x::before {
+  inset: 0 auto 0 3px;
+  width: 2px;
+}
+
+.sash-y {
+  flex: none;
+  height: 8px;
+  margin: -4px 0;
+  cursor: row-resize;
+}
+
+.sash-y::before {
+  inset: 3px 0 auto;
+  height: 2px;
+}
+
+/* While a sash is dragged, text stays unselected and the cursor stays the sash's everywhere. */
+:root[data-resizing] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:root[data-resizing="x"] * {
+  cursor: col-resize;
+}
+
+:root[data-resizing="y"] * {
+  cursor: row-resize;
+}
+
+.tabs {
+  display: flex;
+  flex: none;
+  height: var(--tabs-h);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-bottom: -1px;
+  padding: 0 calc(var(--pad-x) - 2px);
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+button.tab {
+  cursor: pointer;
+}
+
+button.tab:hover {
+  color: var(--text);
+}
+
+.tab:not(button),
+.tab[aria-selected="true"] {
+  border-bottom-color: var(--surface);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.tab:not(button)::before,
+.tab[aria-selected="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.group:focus-within :is(.tab:not(button), .tab[aria-selected="true"])::before {
+  height: 2px;
+  background: var(--brand);
+}
+
+.tabs-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+  padding: 0 12px 0 16px;
+}
+
+.group-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* The status bar at the foot of the mode, in the title bar's colour: what a result came to, in a
+   few words. On one column it follows the editors instead, before the panel. */
+
+.statusbar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 24px;
+  order: 2;
+  min-height: var(--row-h);
+  padding: 3px 14px;
+  padding-left: max(14px, env(safe-area-inset-left));
+  padding-right: max(14px, env(safe-area-inset-right));
+  padding-bottom: max(3px, env(safe-area-inset-bottom));
+  background: var(--bar);
+  color: var(--bar-text);
+  font-size: var(--ui-small);
+}
+
+/* The project mode keeps its items together, so they can hide until there is a result. */
+.status-items {
+  display: contents;
+}
+
+.status-items[hidden] {
+  display: none;
+}
+
+/* Each fact keeps to one line unless it is wider than the whole bar, such as a long quality
+   level on a phone. */
+.status-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.status-label {
+  flex: none;
+  color: var(--bar-muted);
+  white-space: nowrap;
+}
+
+.status-value {
+  font-weight: 600;
+}
+
+.verdict-mark {
+  gap: 6px;
+  font-weight: 600;
+}
+
+.verdict-mark[data-state="idle"] {
+  display: none;
+}
+
+/* Code boxes */
+
+.code-box {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  font-family: var(--mono);
+  font-size: var(--code-size);
+  line-height: var(--code-line);
+}
+
+.gutter {
+  flex: none;
+  min-width: 3.8em;
+  margin: 0;
+  padding: 10px 18px 10px 8px;
+  overflow: hidden;
+  color: var(--gutter);
+  text-align: right;
+  font: inherit;
+  user-select: none;
+}
+
+/* The textarea's text is transparent, over a layer with the same code in colour (`code-box.ts`).
+   Both must lay the text out the same way: same font, padding, tabs and no wrapping. */
+.editor .field {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.editor textarea,
+.editor .paint {
+  margin: 0;
+  padding: 10px 16px 10px 0;
+  font: inherit;
+  white-space: pre;
+  tab-size: 2;
+}
+
+.editor textarea {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--text);
+  resize: none;
+  outline: none;
+}
+
+.editor .paint {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--text);
+  pointer-events: none;
+}
+
+.editor .paint code {
+  display: block;
+  font: inherit;
+  white-space: inherit;
+}
+
+/* Only the numbers of the lines drawn are there (`code-box.ts`), moved with the code; the last
+   line's number, out of sight, keeps the column wide enough. */
+.editor .gutter .lines {
+  display: block;
+}
+
+.editor .gutter .widest {
+  display: block;
+  height: 0;
+  visibility: hidden;
+}
+
+.editor textarea::placeholder {
+  color: var(--text-3);
+}
+
+/* Empty, the editor wraps, so that what goes in it can be read on a phone; with code in it, the
+   layer under it has to lay out the same lines, and neither does. */
+.editor textarea:placeholder-shown {
+  white-space: pre-wrap;
+}
+
+.viewer {
+  overflow: auto;
+  overscroll-behavior: contain;
+  /* Blocks are as high out of sight as in it, so nothing needs anchoring; and Firefox would move
+     the view as far as the blocks above it are taken out and put back (`hush.ts`). */
+  overflow-anchor: none;
+}
+
+.viewer .gutter {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  align-self: flex-start;
+  min-height: 100%;
+  overflow: visible;
+  background: var(--surface);
+}
+
+.viewer .code {
+  flex: 1;
+  margin: 0;
+  padding: 10px 16px 10px 0;
+  font: inherit;
+  tab-size: 2;
+}
+
+.viewer .code code {
+  display: block;
+  font: inherit;
+  white-space: inherit;
+}
+
+/* The result and its line numbers come in blocks of lines (`code-box.ts`). Out of view, a block
+   keeps its lines' height and is not laid out. Each is as wide as its longest line, since a block
+   clips what spills out of it. */
+.viewer .block {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto calc(var(--lines) * var(--code-line));
+}
+
+/* Hushed, the blocks out of sight are taken out, and those in sight laid out (`hush.ts`). */
+.hushed .block {
+  content-visibility: visible;
+}
+
+.diff-host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.diff-host > .diff-view {
+  flex: 1;
+}
+
+/* Over the editor until there is something to show, and with the reason when there is not. */
+.placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  place-items: center;
+  padding: 24px;
+  background: var(--surface);
+  color: var(--text-2);
+  text-align: center;
+}
+
+#result-pane:is([data-state="working"], [data-state="idle"]) .placeholder {
+  display: grid;
+}
+
+#result-pane[data-state="refreshing"] :is(.code, .gutter, .diff-body) {
+  opacity: 0.45;
+  transition: opacity 0.2s 0.15s;
+}
+
+.tk-kw {
+  color: var(--tk-kw);
+}
+
+.tk-st {
+  color: var(--tk-st);
+}
+
+.tk-co {
+  color: var(--tk-co);
+}
+
+.tk-nu {
+  color: var(--tk-nu);
+}
+
+.tk-li {
+  color: var(--tk-li);
+}
+
+.tk-fn {
+  color: var(--tk-fn);
+}
+
+.tk-re {
+  color: var(--tk-re);
+}
+
+/* The panel under the editors: the details of the result in columns, each under its heading and
+   scrolling on its own, and a button in the corner that folds the panel down to the headings. It
+   is just tall enough for the verdict, as `panel.ts` measures it (`--panel-fit`), or as tall as it
+   was dragged to (`--panel-h` on the element). */
+
+.panel {
+  --panel-h: min(var(--panel-fit, calc(var(--tabs-h) + 136px)), 45vh);
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  height: var(--panel-h);
+  border-top: 1px solid var(--line);
+}
+
+.panel[data-collapsed] {
+  height: auto;
+}
+
+.panel[data-collapsed] .col-body {
+  display: none;
+}
+
+.panel-toggle {
+  position: absolute;
+  top: calc((var(--tabs-h) - 28px) / 2);
+  right: max(10px, env(safe-area-inset-right));
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.panel-toggle:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+/* A chevron: down folds the panel, up opens it. */
+.panel-toggle::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.panel[data-collapsed] .panel-toggle::before {
+  margin: 4px 0 0;
+  transform: rotate(-135deg);
+}
+
+.panel-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(250px, 3fr) minmax(0, 6fr) minmax(0, 5fr);
+  min-height: 0;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+.panel-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.panel-col + .panel-col {
+  border-left: 1px solid var(--line);
+}
+
+.col-title {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: var(--tabs-h);
+  padding: 0 var(--pad-x);
+  font-size: var(--ui-size);
+  font-weight: 600;
+}
+
+/* Room for the button in the corner. */
+.panel-col:last-child .col-title {
+  padding-right: 52px;
+}
+
+.col-body {
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--pad-x) 18px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.col-note {
+  max-width: 72ch;
+  margin: 0 0 10px;
+  color: var(--text-2);
+  font-size: var(--ui-small);
+  line-height: 1.6;
+  /* A longer note wraps without leaving a word or two alone on its last line. */
+  text-wrap: pretty;
+}
+
+.col-note:empty {
+  display: none;
+}
+
+.moves-host + .col-note,
+.metrics-host + .col-note {
+  margin-top: 12px;
+}
+
+.credit {
+  margin-bottom: 0;
+}
+
+/* What each transform did, as git diff --stat draws a change: its name, how many places, and a
+   bar as long as that, longest first. */
+.move-bars {
+  display: grid;
+  grid-template-columns: max-content max-content minmax(60px, 1fr);
+  gap: 3px 14px;
+  align-items: center;
+  max-width: 600px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: var(--list-line);
+}
+
+.move-bars li {
+  display: contents;
+}
+
+.move-count {
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.move-bars [data-state] .move-count {
+  color: var(--fail-ink);
+}
+
+.move-track {
+  height: 8px;
+}
+
+.move-track > span {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--meter);
+}
+
+/* Each score that moved, on a 0–100 track: a ring where it was, a line to a dot where it is, then
+   both numbers. A key over them says which is which. */
+.score-legend {
+  display: flex;
+  gap: 16px;
+  margin: 0 0 6px;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.score-was::before,
+.score-now::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: -1px;
+}
+
+.score-was::before {
+  border: 2px solid var(--text-2);
+}
+
+.score-now::before {
+  background: var(--meter);
+}
+
+.dumbbells {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dumbbells li {
+  display: grid;
+  grid-template-columns: minmax(5em, 1fr) minmax(56px, 120px) 12ch;
+  gap: 10px;
+  align-items: center;
+  line-height: var(--list-line);
+}
+
+.dumbbell {
+  position: relative;
+  height: 12px;
+  margin: 0 6px;
+}
+
+.dumbbell::before {
+  content: "";
+  position: absolute;
+  inset: 5px 0 auto;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--surface-3);
+}
+
+.dumbbell-line {
+  position: absolute;
+  top: 5px;
+  left: var(--from);
+  width: calc(var(--to) - var(--from));
+  height: 2px;
+  background: var(--meter);
+}
+
+.dumbbell-was,
+.dumbbell-now {
+  position: absolute;
+  top: 1px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+}
+
+.dumbbell-was {
+  left: var(--was);
+  border: 2px solid var(--text-2);
+  background: var(--bg);
+}
+
+.dumbbell-now {
+  left: var(--now);
+  background: var(--meter);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+.dumbbell-value {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+/* How the check went, as a tint and an ink of the same hue. */
+.verdict-box {
+  --v-bg: var(--skip-bg);
+  --v-ink: var(--skip-ink);
+}
+
+.verdict-box[data-state="pass"] {
+  --v-bg: var(--pass-bg);
+  --v-ink: var(--pass-ink);
+}
+
+.verdict-box[data-state="fail"] {
+  --v-bg: var(--fail-bg);
+  --v-ink: var(--fail-ink);
+}
+
+/* In the panel: a tinted block with the verdict in a word or two, then in full. */
+.verdict-box {
+  padding: 14px 16px 16px;
+  border-radius: 8px;
+  background: var(--v-bg);
+  color: var(--v-ink);
+}
+
+.verdict-box[data-state="idle"] {
+  display: none;
+}
+
+.verdict-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--heading-size);
+  font-weight: 700;
+}
+
+.verdict {
+  max-width: 72ch;
+  margin-top: 8px;
+  color: var(--text);
+  font-size: var(--ui-small);
+  line-height: 1.65;
+}
+.verdict > * + * {
+  margin-top: 6px;
+}
+
+/* A row for each kind of input compared: its name on the left, the fraction that matched on the
+   right, a hairline between rows. */
+.verdict-rows {
+  margin: 0;
+}
+
+.verdict-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.verdict-row + .verdict-row {
+  border-top: 1px solid var(--line);
+}
+
+.verdict-row dt {
+  color: var(--text-2);
+}
+
+.verdict-row dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Under the rows, quieter: where the inputs came from, what ran out of time, what was taken out. */
+.verdict-rows ~ p {
+  color: var(--text-2);
+}
+
+/* How much of Python's download is in: a thin bar in the verdict's ink. */
+.verdict-progress {
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+/* In the verdict's ink where the browser mixes colours, which Safari before 16.2 does not. */
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .verdict-progress {
+    background: color-mix(in srgb, var(--v-ink) 22%, transparent);
+  }
+}
+
+.verdict-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--v-ink);
+}
+
+/* What the user can do about the verdict, such as download Python or try again. */
+.verdict-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* The mark in front of a verdict, the way test runners print one: in a round badge in the panel,
+   bare in the status bar. */
+.verdict-title::before,
+.verdict-mark::before {
+  flex: none;
+  font-family: var(--mono);
+  font-weight: 700;
+  text-align: center;
+}
+
+.verdict-title::before {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--v-ink);
+  color: var(--v-bg);
+  font-size: 13px;
+  line-height: 1;
+}
+
+[data-state="pass"] > .verdict-title::before,
+.verdict-mark[data-state="pass"]::before {
+  content: "✓";
+}
+
+[data-state="fail"] > .verdict-title::before,
+.verdict-mark[data-state="fail"]::before {
+  content: "✕";
+}
+
+[data-state="skip"] > .verdict-title::before,
+.verdict-mark[data-state="skip"]::before {
+  content: "–";
+}
+
+[data-state="busy"] > .verdict-title::before,
+.verdict-mark[data-state="busy"]::before {
+  content: "…";
+}
+
+/* Phones and narrow windows: the page scrolls, the editors one under the other and the panel
+   last, open, its columns one under the other. */
+
+@media (max-width: 899px) {
+  .workbench {
+    display: block;
+    height: auto;
+    min-height: 0;
+  }
+
+  .titlebar {
+    flex-wrap: wrap;
+    padding-top: 8px;
+  }
+
+  .brand {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+
+  .modes {
+    flex-basis: 100%;
+    order: 2;
+    height: 44px;
+  }
+
+  .modes [role="tab"] {
+    flex: 1;
+    max-width: 160px;
+  }
+
+  .toolbar {
+    gap: 12px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  /* A control too wide to follow its name, as the levels in English on the narrowest phones, goes
+     under it instead of past the edge of the page. */
+  .tool {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+  }
+
+  .tool-label {
+    min-width: 4.5em;
+  }
+
+  :lang(en) .tool-label {
+    min-width: 5em;
+  }
+
+  .tool > :is(.example, .language-menu) {
+    flex: 1;
+    max-width: none;
+  }
+
+  .tool > .levels {
+    flex: 1;
+  }
+
+  .levels label {
+    flex: 1;
+  }
+
+  .levels span {
+    flex: 1;
+    justify-content: center;
+    padding: 0 6px;
+  }
+
+  .toolbar-end {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .toolbar-status {
+    flex: 1 1 100%;
+    margin: 0;
+    text-align: right;
+  }
+
+  .go {
+    flex: 1 0 auto;
+  }
+
+  .editors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .group {
+    height: max(240px, 42vh);
+  }
+
+  #result-pane {
+    height: max(320px, 66vh);
+    scroll-margin-top: 8px;
+  }
+
+  /* The small viewport, without the browser's bars, where the browser knows it: Chrome 108 on. */
+  @supports (height: 1svh) {
+    .group {
+      height: max(240px, 42svh);
+    }
+
+    #result-pane {
+      height: max(320px, 66svh);
+    }
+  }
+
+  .editors > .group:last-child {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .sash {
+    display: none;
+  }
+
+  /* The status bar follows the editors, and the panel comes last. */
+  .statusbar {
+    order: 2;
+    gap: 4px 20px;
+    padding: 6px 16px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  .panel {
+    order: 3;
+  }
+
+  .panel {
+    height: auto;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .panel[data-collapsed] .col-body {
+    display: block;
+  }
+
+  .panel-toggle {
+    display: none;
+  }
+
+  .panel-body {
+    display: block;
+  }
+
+  .panel-col + .panel-col {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .col-title,
+  .panel-col:last-child .col-title {
+    padding: 0 16px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  .col-body {
+    padding: 0 16px 18px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+    overflow: visible;
+  }
+}
+
+@media (pointer: coarse) {
+  :root {
+    --control-h: 40px;
+    --tabs-h: 44px;
+  }
+
+  /* Touch screens zoom into text fields under 16px. */
+  .editor {
+    --code-line: 24px;
+  }
+
+  .editor :is(textarea, .paint, .gutter) {
+    font-size: 16px;
+  }
+
+  /* The switch's own padding would leave its buttons short of 40px. */
+  .levels {
+    height: 44px;
+  }
+
+  .title-links a {
+    padding: 12px 0;
+  }
+
+  /* A link in a note is a word or two of a line: taller to the finger, the lines where they were.
+     The padding leaves it 24px tall even in a font whose glyph box is only 12px. */
+  .col-note a {
+    padding: 6px 0;
+  }
+
+  .panel-toggle {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* And into menus: iOS zooms into a select under 16px when it opens. Every iPhone that runs a
+   Safari the page supports is at least 375px wide; narrower phones do not zoom, and there 16px
+   would cut the language menu's English short. */
+@media (pointer: coarse) and (min-width: 360px) {
+  :is(.example, .language-menu) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #result-pane[data-state="refreshing"] :is(.code, .gutter, .diff-body) {
+    transition: none;
+  }
+}

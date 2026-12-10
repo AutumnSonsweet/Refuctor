@@ -1,0 +1,93 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Go mess snapshots > of the documented sample, en 1`] = `
+"//go:build !plan9
+
+// Package main shows where comments may go.
+package main
+
+// ====================================
+//   HERE BE DRAGONS
+//   The last person who refactored this
+//   no longer works here
+// ====================================
+
+import "fmt"
+
+// Sum adds two numbers.
+func Sum(a1, b int) int {
+	partial := a1 + b // the sum
+	return partial
+}
+
+// Safe for concurrent use by multiple goroutines
+func ExampleSum() {
+	fmt.Println(Sum(1, 2))
+	// Output: 3
+}
+
+// Handles leap years
+func scale(x, by int) int {
+	low := x * by  // the least
+	high := x + by // the most
+	if low > high {
+		// Kept for rollback
+		// return low + high
+		return low - high
+	}
+	return high - low
+}
+
+func main() {
+	val := Sum(2, 3)
+	y := scale(val, 2)
+	fmt.Println(val, y)
+	ExampleSum()
+}
+"
+`;
+
+exports[`Go mess snapshots > of the documented sample, zh 1`] = `
+"//go:build !plan9
+
+// Package main shows where comments may go.
+package main
+
+// ====================================
+//   佛祖保佑
+//   永无 BUG
+//   本文件已开光，勿动
+// ====================================
+
+import "fmt"
+
+// Sum adds two numbers.
+func Sum(sj, bianliang int) int {
+	partial_改 := sj + bianliang // the sum
+	return partial_改
+}
+
+// 并发安全，多个 goroutine 随便调
+func ExampleSum() {
+	fmt.Println(Sum(1, 2))
+	// Output: 3
+}
+
+func scale(x, by int) int {
+	low := x * by  // the least
+	high := x + by // the most
+	if low > high {
+		return low - high
+	}
+	return high - low
+}
+
+// 上传头像
+func main() {
+	bianliang1 := Sum(2, 3)
+	cs1_最终版 := scale(bianliang1, 2)
+	fmt.Println(bianliang1, cs1_最终版)
+	ExampleSum()
+}
+"
+`;

@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Python arguments > stay the same for a plan, so every version meets the same calls 1`] = `
+{
+  "count": 108,
+  "first": [
+    "[3,"",[{"$":"ns","items":[["a",22]]},{"$":"ns","items":[["a",10]]},{"$":"ns","items":[["a",0]]},{"$":"ns","items":[["a",-0.5]]},{"$":"ns","items":[["a",3]]}],{"$":"fn"},null]",
+    "[2,"US",[false,{"$":"ns","items":[["a",4]]},{"$":"ns","items":[["a",2]]}],{"$":"fn"},4]",
+    "[4,"US",[{"$":"ns","items":[["a",94.6]]}],{"$":"fn"},null]",
+    "[null,"US",[{"$":"ns","items":[["a",{"$":"tuple","items":[]}]]},{"$":"ns","items":[["a",3]]},{"$":"ns","items":[["a",155]]},{"$":"ns","items":[["a",null]]},{"$":"ns","items":[["a",3]]}],{"$":"fn"},false]",
+    "[3,null,[{"$":"ns","items":[["a","US"]]},{"$":"ns","items":[]},{"$":"ns","items":[["a",3]]}],{"$":"fn"},null]",
+    "[null,"US",null,{"$":"fn"},[1000,135.86,2]]",
+  ],
+}
+`;

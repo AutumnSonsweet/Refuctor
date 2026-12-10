@@ -1,0 +1,69 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`generated inputs > stay the same for a surveyed example 1`] = `
+{
+  "count": 90,
+  "digest": "3d108530ce81b25bccd281f9fef4bad49cea5fa3ea866c871ff0f50ddd96964b",
+  "first": [
+    "total{"a":[{"a":[{"o":[["price",1.5]]},{"o":[]}],"len":2},"*&90&*#!0#*1"],"len":2}",
+    "total{"a":[{"a":[{"o":[["price",3]]},{"o":[["price",-0.5]]},"0C éC ",{"o":[["price",-1]]},{"o":[["price",4]]}],"len":5},{"a":[10,2,2],"len":3}],"len":2}",
+    "total{"a":[{"a":[{"o":[["price",-1]]},{"o":[["price",96]]},null],"len":3},0.5],"len":2}",
+    "total{"a":[{"a":[{"o":[["price",1.5]]}],"len":1},-0.5],"len":2}",
+    "total{"a":[{"a":[{"o":[["price",0]]},{"o":[["price",-0.5]]},{"o":[["price",99]]},{"o":[]},{"o":[["price",2]]}],"len":5},null],"len":2}",
+    "total{"a":[{"a":[{"o":[["price",135.86]]}],"len":1},10],"len":2}",
+    "total{"a":[{"a":[{"o":[["price",2]]},{"o":[["price",0.5]]},{"o":[["price",51]]},{"o":[["price",15]]},{"o":[["price",1.5]]}],"len":5},null],"len":2}",
+    "total{"a":[{"a":[{"o":[["price",3]]},{"o":[]},{"o":[["price",52]]}],"len":3},"!"],"len":2}",
+  ],
+}
+`;
+
+exports[`generated inputs > stay the same for every kind of hint 1`] = `
+{
+  "count": 342,
+  "digest": "4eee34a74a366c4b97e884beb9e36469660cb1ef7de4937be94d7ddc69639c5a",
+  "first": [
+    "f{"a":[3,"abc",false,{"fn":1},"&!b&&*&za&*"],"len":5}",
+    "g{"a":[{"a":[true,1.5,2.5],"len":3},{"o":[["a",2],["b","abc"],["c","0C éC "]]},"C10"],"len":3}",
+    "h{"a":[],"len":0}",
+    "f{"a":[2,"中文",false,{"fn":1},"abc"],"len":5}",
+    "g{"a":[{"a":[{"o":[]},42],"len":2},{"o":[["a",4],["b",""]]},10],"len":3}",
+    "h{"a":[],"len":0}",
+    "f{"a":[4,"abc",true,{"fn":1},"US"],"len":5}",
+    "g{"a":[{"a":[0,1.5,9],"len":3},{"o":[["a",10],["b","&é3"],["c",{"a":[{"u":1},null,true],"len":3}]]},{"a":[2,37,3.5,51,4],"len":5}],"len":3}",
+  ],
+}
+`;
+
+exports[`generated inputs > stay the same for fixed calls first 1`] = `
+{
+  "count": 326,
+  "digest": "061a38b4fdfcc46046ec29d24b06bb66d720a1c4ea7362f863731e4e5f67c4fe",
+  "first": [
+    "f{"a":[1,"x",true,null,{"a":[1],"len":1}],"len":5}",
+    "g{"a":[{"a":[2],"len":1},{"o":[["a",1]]},{"u":1}],"len":3}",
+    "f{"a":[1,"",false,{"fn":1},{"a":[{"u":1},{"a":[{"o":[]},15,true],"len":3},-0.5],"len":3}],"len":5}",
+    "g{"a":[{"a":[3],"len":1},{"o":[["a",0],["b","x"],["c",{"a":[],"len":0}]]},{"a":[0,51.34,-1],"len":3}],"len":3}",
+    "h{"a":[],"len":0}",
+    "f{"a":[0,"C%z#yzyc&$za",true,{"fn":1},"x"],"len":5}",
+    "g{"a":[{"a":[155,0,"x",2],"len":4},"",1],"len":3}",
+    "h{"a":[],"len":0}",
+  ],
+}
+`;
+
+exports[`generated inputs > stay the same for no literals, another seed 1`] = `
+{
+  "count": 315,
+  "digest": "b03d8e2a951406f95c8201833c8c3ee74bb4ad922cf4eb2873908608a22e2c8f",
+  "first": [
+    "f{"a":[null,"  spaced  ",false,{"fn":1},"7"],"len":5}",
+    "g{"a":[null,{"o":[["a",0],["b","中文"],["c",{"a":[],"len":0}]]},{"o":[]}],"len":3}",
+    "h{"a":[],"len":0}",
+    "f{"a":[42,null,false,{"fn":1},"  spaced  "],"len":5}",
+    "g{"a":[{"a":[2,7,1000,108.59,100],"len":5},null,"#Y%&!C&&X-Y#"],"len":3}",
+    "h{"a":[],"len":0}",
+    "f{"a":[5.47,"CCY.yC中z",null,{"fn":1},{"a":[true,163.69,""],"len":3}],"len":5}",
+    "g{"a":[{"a":[103,83,-0.5],"len":3},{"o":[["b","中文"],["c",{"a":[],"len":0}]]},null],"len":3}",
+  ],
+}
+`;

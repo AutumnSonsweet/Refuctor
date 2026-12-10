@@ -1,0 +1,165 @@
+{
+  "version": "2.2.2",
+  "files": {
+    "arrow.js": {
+      "score": 97.75349999999999,
+      "metrics": {
+        "cyclomatic_complexity": 100,
+        "cognitive_complexity": 97.1,
+        "nesting_depth": 100,
+        "function_length": 100,
+        "file_length": 100,
+        "parameter_count": 100,
+        "code_duplication": 100,
+        "structure_analysis": 97,
+        "error_handling": 100,
+        "comment_ratio": 35.9,
+        "naming_convention": 100
+      }
+    },
+    "clean.js": {
+      "score": 98.9575,
+      "metrics": {
+        "cyclomatic_complexity": 100,
+        "cognitive_complexity": 100,
+        "nesting_depth": 100,
+        "function_length": 100,
+        "file_length": 100,
+        "parameter_count": 100,
+        "code_duplication": 100,
+        "structure_analysis": 100,
+        "error_handling": 100,
+        "comment_ratio": 58.3,
+        "naming_convention": 100
+      }
+    },
+    "clones.js": {
+      "score": 98.3975,
+      "metrics": {
+        "cyclomatic_complexity": 100,
+        "cognitive_complexity": 100,
+        "nesting_depth": 100,
+        "function_length": 100,
+        "file_length": 100,
+        "parameter_count": 100,
+        "code_duplication": 100,
+        "structure_analysis": 100,
+        "error_handling": 100,
+        "comment_ratio": 35.9,
+        "naming_convention": 100
+      }
+    },
+    "component.tsx": {
+      "score": 98.7975,
+      "metrics": {
+        "cyclomatic_complexity": 100,
+        "cognitive_complexity": 100,
+        "nesting_depth": 100,
+        "function_length": 100,
+        "file_length": 100,
+        "parameter_count": 100,
+        "code_duplication": 100,
+        "structure_analysis": 100,
+        "error_handling": 100,
+        "comment_ratio": 51.9,
+        "naming_convention": 100
+      }
+    },
+    "eolcomment.js": {
+      "score": 100,
+      "metrics": {
+        "cyclomatic_complexity": 100,
+        "cognitive_complexity": 100,
+        "nesting_depth": 100,
+        "function_length": 100,
+        "file_length": 100,
+        "parameter_count": 100,
+        "code_duplication": 100,
+        "structure_analysis": 100,
+        "error_handling": 100,
+        "comment_ratio": 100,
+        "naming_convention": 100
+      }
+    },
+    "legacy.go": {
+      "score": 88.79599999999999,
+      "metrics": {
+        "cyclomatic_complexity": 87,
+        "cognitive_complexity": 79.1,
+        "nesting_depth": 80,
+        "function_length": 100,
+        "file_length": 100,
+        "parameter_count": 100,
+        "code_duplication": 100,
+        "structure_analysis": 97,
+        "error_handling": 40,
+        "comment_ratio": 100,
+        "naming_convention": 100
+      }
+    },
+    "legacy.js": {
+      "score": 62.54750000000001,
+      "metrics": {
+        "cyclomatic_complexity": 82.8,
+        "cognitive_complexity": 66.3,
+        "nesting_depth": 30,
+        "function_length": 99.1,
+        "file_length": 100,
+        "parameter_count": 50,
+        "code_duplication": 3.8,
+        "structure_analysis": 73,
+        "error_handling": 100,
+        "comment_ratio": 8.5,
+        "naming_convention": 100
+      }
+    },
+    "legacy.ts": {
+      "score": 79.343,
+      "metrics": {
+        "cyclomatic_complexity": 72.4,
+        "cognitive_complexity": 64.5,
+        "nesting_depth": 80,
+        "function_length": 91.5,
+        "file_length": 85.4,
+        "parameter_count": 100,
+        "code_duplication": 100,
+        "structure_analysis": 82,
+        "error_handling": 1.2,
+        "comment_ratio": 100,
+        "naming_convention": 90
+      }
+    },
+    "names.js": {
+      "score": 98.3325,
+      "metrics": {
+        "cyclomatic_complexity": 100,
+        "cognitive_complexity": 100,
+        "nesting_depth": 100,
+        "function_length": 100,
+        "file_length": 100,
+        "parameter_count": 100,
+        "code_duplication": 100,
+        "structure_analysis": 100,
+        "error_handling": 100,
+        "comment_ratio": 58.3,
+        "naming_convention": 75
+      }
+    },
+    "typed.ts": {
+      "score": 98.125,
+      "metrics": {
+        "cyclomatic_complexity": 100,
+        "cognitive_complexity": 100,
+        "nesting_depth": 100,
+        "function_length": 100,
+        "file_length": 100,
+        "parameter_count": 100,
+        "code_duplication": 100,
+        "structure_analysis": 100,
+        "error_handling": 100,
+        "comment_ratio": 25,
+        "naming_convention": 100
+      }
+    }
+  }
+}
